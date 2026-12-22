@@ -1,39 +1,28 @@
-type ScoreCardProps = {
-  options: Record<number, string>;
-  currentValue: number;
-};
-
-function ScoreCard({ options, currentValue }: ScoreCardProps) {
-  return (
-    <section className="rounded-lg border p-4" aria-label="Energy score">
-      <h2 className="mb-3 font-semibold">Energy</h2>
-      <ul className="flex justify-between gap-2">
-        {Object.entries(options).map(([value, label]) => (
-          <li
-            key={value}
-            aria-current={Number(value) === currentValue ? "true" : undefined}
-            className={Number(value) === currentValue ? "font-bold" : "text-gray-500"}
-          >
-            {label}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-const ENERGY_SCALE: Record<number, string> = {
-  1: "Drained",
-  2: "Low",
-  3: "Steady",
-  4: "Strong",
-  5: "Charged",
-};
+import { useState } from "react";
+import { Navbar, type NavTab } from "./componenets/navbar";
 
 export function App() {
+  const [activeTab, setActiveTab] = useState<NavTab>("daily");
+
   return (
-    <main className="mx-auto max-w-md p-6">
-      <ScoreCard options={ENERGY_SCALE} currentValue={4} />
-    </main>
+    <div className="flex min-h-screen flex-col bg-black text-white">
+      <Navbar activeTab={activeTab} onTabChange={setActiveTab} />
+
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.15fr_0.85fr]">
+          {/* Primary Area Placeholder */}
+          <div className="flex min-h-[320px] items-center justify-center rounded-3xl border border-dashed border-zinc-800 bg-zinc-950/60 p-6 text-sm text-zinc-500">
+            {activeTab.toUpperCase()} — Primary Slot (ScoreCard)
+          </div>
+
+          {/* Secondary Area Placeholder */}
+          <div className="flex min-h-[320px] items-center justify-center rounded-3xl border border-dashed border-zinc-800 bg-zinc-950/60 p-6 text-sm text-zinc-500">
+            {activeTab.toUpperCase()} — Secondary Slot (Pillars)
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }
+
+export default App;
